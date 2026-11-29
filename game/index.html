@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — Sandbox Fisika</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1e293b; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #hud {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 8px 12px;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.78));
+    color: #f1f5f9;
+  }
+  #hud .brand { font-weight: 800; font-size: 20px; letter-spacing: 0.5px; color: #ffd76a; white-space: nowrap; }
+  #hud .brand small { display: block; font-size: 11px; font-weight: 600; color: #cbd5e1; letter-spacing: 1px; }
+  #toolbar { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tool {
+    display: flex; flex-direction: column; align-items: center; min-width: 58px;
+    padding: 5px 6px 4px; border: 2px solid #475569; border-radius: 9px;
+    background: #334155; color: #f1f5f9; cursor: pointer; font: inherit;
+  }
+  .tool:hover { border-color: #ffd76a; }
+  .tool.active { background: #ffd76a; border-color: #ffd76a; color: #1e293b; }
+  .tool-key { font-size: 10px; font-weight: 700; opacity: 0.75; }
+  .tool-label { font-size: 13px; font-weight: 700; }
+  .controls { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+  .controls button, .controls select {
+    padding: 7px 10px; border: 2px solid #475569; border-radius: 9px;
+    background: #334155; color: #f1f5f9; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .controls button:hover, .controls select:hover { border-color: #ffd76a; }
+  .controls button.on { background: #0ea5e9; border-color: #0ea5e9; color: #fff; }
+  #statusbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+    display: flex; gap: 18px; align-items: center; flex-wrap: wrap;
+    padding: 7px 14px; font-size: 14px; font-weight: 600;
+    background: rgba(15, 23, 42, 0.88); color: #f1f5f9;
+  }
+  #hud-score { color: #ffd76a; font-weight: 800; }
+  #hud-message { color: #4ade80; font-weight: 800; }
+  #hud-hint { color: #cbd5e1; font-weight: 500; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Tumbleworks: sandbox fisika — bangun struktur dari balok, kotak, bola dan roda, lalu robohkan atau luncurkan"></canvas>
+<header id="hud">
+  <div class="brand">TUMBLEWORKS<small>SANDBOX FISIKA</small></div>
+  <nav id="toolbar" aria-label="Toolbar build"></nav>
+  <div class="controls">
+    <select id="challenge-select" aria-label="Pilih tantangan"></select>
+    <button id="btn-pause" type="button">⏸ Jeda</button>
+    <button id="btn-wind" type="button">💨 Angin: OFF</button>
+    <button id="btn-reset" type="button">↺ Reset</button>
+    <button id="btn-clear" type="button">🧹 Bersihkan</button>
+    <button id="btn-sound" type="button">🔊 Suara: ON</button>
+  </div>
+</header>
+<footer id="statusbar">
+  <span id="hud-challenge">Tantangan: Knockdown</span>
+  <span id="hud-score">Target roboh: 0/6</span>
+  <span id="hud-message" role="status"></span>
+  <span id="hud-hint"></span>
+</footer>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
